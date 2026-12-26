@@ -1,0 +1,11 @@
+{
+  "identifier": "jamesplotts/sylva-coal-extension",
+  "version": "0.1.0",
+  "name": "Sylva Coal & Lumber Extension",
+  "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/sylvacoalextension",
+  "description": "Extends the Sylva Coal & Lumber spur (SC1) 18.5 m eastward on a wooden coal trestle to the bank of Scott's Creek, increasing usable spotting capacity from ~93 ft (2 hoppers) to ~153 ft (4 hoppers).",
+  "dependencies": {
+    "required": ["rr/game >=0.6.0"]
+  }
+}
