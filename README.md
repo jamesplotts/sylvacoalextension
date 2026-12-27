@@ -2,6 +2,8 @@
 
 A Railroader 0.6+ data mod that extends the Sylva Coal & Lumber spur (`SC1`) eastward to the edge of Scott's Creek.
 
+![Extended Sylva Coal & Lumber trestle reaching the bank of Scott's Creek](docs/sylva-coal-extension.jpg)
+
 ## What It Changes
 
 - Extends the Sylva Coal & Lumber wooden coal trestle (`Sve0`) straight east by **18.5 m (60.7 ft)** past `Nmfi`, stopping on the west bank of Scott's Creek (~2.4 m clear of the water's edge).
