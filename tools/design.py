@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 Design and verify the Sylva Coal & Lumber spur extension.
-Extends Sve0 (Ni53 -> Nmfi) straight eastward on a wooden trestle (flags=2)
-to the west bank of Scott's Creek, and extends the sylva-fuel sc1 track span.
+Extends Sve0 (Ni53 -> Nmfi) by moving its dead-end node Nmfi straight eastward
+18.5 m to the west bank of Scott's Creek. Keeping Sve0 as a single segment
+preserves the existing wooden coal trestle (flags=2), sc1 track span, and full
+compatibility with Auto Engineer and Train Orders.
 """
 import array
 import json
@@ -15,8 +17,7 @@ BASE_MAP = "/home/jamesp/.local/share/Steam/steamapps/common/Railroader/Railroad
 TERRAIN_DIR = "/home/jamesp/.local/share/Steam/steamapps/common/Railroader/Railroader_Data/StreamingAssets/AssetPacksCore/nc-bryson-terrain/Terrain"
 MOD_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-PREFIX = "jamesplotts/sylvacoal/"
-EXT_LEN = 18.5  # meters past Nmfi along Sve0 heading (stops ~2.44 m from Scott's Creek edge on dry bank)
+EXT_LEN = 18.5  # meters past original Nmfi along Sve0 heading (stops ~2.44 m from Scott's Creek edge on dry bank)
 
 
 def fwd(rot):
@@ -105,36 +106,12 @@ def main():
     out = {
         "graph": {
             "nodes": {
-                PREFIX + "end": {
+                "Nmfi": {
                     "position": end_pos,
                     "rotation": list(rot),
                 }
-            },
-            "segments": {
-                PREFIX + "ext": {
-                    "a": "Nmfi",
-                    "b": PREFIX + "end",
-                    "groupId": S["Sve0"]["groupId"],
-                    "flags": S["Sve0"]["flags"],
-                }
-            },
-        },
-        "ops": {
-            "areas": {
-                "sylva": {
-                    "industries": {
-                        "sylva-fuel": {
-                            "trackSpans": {
-                                "sc1": [
-                                    "Sve0|a|1.792",
-                                    PREFIX + "ext|b|0.073",
-                                ]
-                            }
-                        }
-                    }
-                }
             }
-        },
+        }
     }
 
     out_path = os.path.join(MOD_ROOT, "Data", "Map.json")

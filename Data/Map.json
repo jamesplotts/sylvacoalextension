@@ -1,7 +1,7 @@
 {
   "graph": {
     "nodes": {
-      "jamesplotts/sylvacoal/end": {
+      "Nmfi": {
         "position": [
           24751.2927,
           620.5883,
@@ -12,30 +12,6 @@
           77.2893,
           0.043
         ]
-      }
-    },
-    "segments": {
-      "jamesplotts/sylvacoal/ext": {
-        "a": "Nmfi",
-        "b": "jamesplotts/sylvacoal/end",
-        "groupId": "sy-db",
-        "flags": 2
-      }
-    }
-  },
-  "ops": {
-    "areas": {
-      "sylva": {
-        "industries": {
-          "sylva-fuel": {
-            "trackSpans": {
-              "sc1": [
-                "Sve0|a|1.792",
-                "jamesplotts/sylvacoal/ext|b|0.073"
-              ]
-            }
-          }
-        }
       }
     }
   }
